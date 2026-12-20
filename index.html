@@ -54,6 +54,17 @@
     <p>Start it from the repo (<code>cd backend &amp;&amp; go run .</code> or Docker) and put its address at the bottom of the login screen: <code>http://10.0.2.2:8081</code> on the Android emulator, <code>http://localhost:8081</code> in the browser, <code>http://&lt;computer IP&gt;:8081</code> on a phone on the same Wi-Fi.</p>
   </section>
 
+  <section class="card" id="chrome-fix">
+    <h2>"Cannot reach the server" in the browser?</h2>
+    <p>Start the server first. If it is running, Chrome is blocking the page: a website may only talk to a program on your computer after you allow it.</p>
+    <ol>
+      <li>On the app page, click the icon to the left of the address.</li>
+      <li>Open <b>Site settings</b> and set <b>Apps on device</b> to <b>Allow</b>.</li>
+      <li>Reload the page and try again.</li>
+    </ol>
+    <p>The Android app does not need this, and neither does <code>flutter run -d chrome</code> from the repo.</p>
+  </section>
+
   <footer>Source code is in the private Gitea repo aalsaffar/kaquiz.</footer>
 </main>
 <script>
