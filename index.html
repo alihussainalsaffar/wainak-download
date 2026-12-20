@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wainak</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --accent: #0b6e7f; --ink: #12343b; --muted: #5f757a; --line: #e4d8c2; --bg: #fbf7f0; --card: #ffffff; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  header { background: #ffffff; border-bottom: 1px solid var(--line); color: var(--accent); padding: 18px 20px; font-size: 20px; font-weight: 800; }
+  main { max-width: 460px; margin: 0 auto; padding: 24px 16px 40px; }
+  .logo { display: block; width: 96px; height: 96px; margin: 0 auto 16px; border-radius: 22px; }
+  h1 { font-size: 24px; text-align: center; }
+  .lead { color: var(--muted); text-align: center; margin: 6px 0 24px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+  .card.primary { border-color: var(--accent); box-shadow: 0 2px 14px rgba(11,110,127,.18); }
+  h2 { font-size: 17px; margin-bottom: 4px; }
+  .card p, ol { color: var(--muted); font-size: 15px; }
+  .btn { display: block; text-align: center; text-decoration: none; background: var(--accent); color: #ffffff; font-weight: 700; padding: 13px; border-radius: 10px; margin-top: 12px; }
+  .btn.alt { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  ol { padding-left: 20px; margin-top: 10px; }
+  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 18px; }
+</style>
+</head>
+<body>
+<header>Wainak</header>
+<main>
+  <img class="logo" src="icon.png" alt="">
+  <h1>Install Wainak</h1>
+  <p class="lead">Flutter project by Ali Alsaffar: the kaquiz project</p>
+
+  <section class="card" id="android">
+    <h2>Android</h2>
+    <p>Find your friends by email, send a request, and see each other's last known location on the map. Your location goes out every 5 seconds while the app is open, and only your friends see it.</p>
+    <a class="btn" href="wainak.apk" download>Download for Android (52 MB)</a>
+    <ol>
+      <li>Open the downloaded file.</li>
+      <li>If asked, allow installing from this source.</li>
+      <li>Tap Install, then Open, and allow the location.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="ios">
+    <h2>iPhone and computer</h2>
+    <p>iPhone apps can't be installed from a web page, so this opens the same app in the browser.</p>
+    <a class="btn alt" href="app/">Open Wainak in the browser</a>
+  </section>
+
+  <section class="card">
+    <h2>The app needs its server</h2>
+    <p>Start it from the repo (<code>cd backend &amp;&amp; go run .</code> or Docker) and put its address at the bottom of the login screen: <code>http://10.0.2.2:8081</code> on the Android emulator, <code>http://localhost:8081</code> in the browser, <code>http://&lt;computer IP&gt;:8081</code> on a phone on the same Wi-Fi.</p>
+  </section>
+
+  <footer>Source code is in the private Gitea repo aalsaffar/kaquiz.</footer>
+</main>
+<script>
+  // Show the visitor's own platform first.
+  var ua = navigator.userAgent;
+  var isIos = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var first = document.getElementById(isIos ? 'ios' : 'android');
+  first.classList.add('primary');
+  first.parentNode.insertBefore(first, document.querySelector('.card'));
+</script>
+</body>
+</html>
